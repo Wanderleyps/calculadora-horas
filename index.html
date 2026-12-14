@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Horas</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-text">
+          <h1>Calculadora de Horas</h1>
+          <p>
+            Calcule intervalos de turno, some períodos ou converta unidades de
+            tempo
+          </p>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Alternar tema claro ou escuro"
+        >
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Modo escuro</span>
+        </button>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn" data-tab="intervalo">Intervalo / Turno</button>
+        <button class="tab-btn active" data-tab="somar">
+          Somar / Subtrair
+        </button>
+        <button class="tab-btn" data-tab="converter">Converter</button>
+      </nav>
+
+      <main class="card">
+        <!-- ABA 1: INTERVALO ENTRE HORÁRIOS -->
+        <section id="tab-intervalo" class="tab-content">
+          <div class="actions-bar">
+            <button type="button" class="btn btn-sm" id="btn-exemplo-turno">
+              Exemplo de Turno
+            </button>
+            <button type="button" class="btn btn-sm" id="btn-limpar-intervalo">
+              Limpar
+            </button>
+          </div>
+
+          <div class="row">
+            <div class="input-group">
+              <label for="hora-inicio">Hora Inicial</label>
+              <div style="display: flex; gap: 0.4rem">
+                <input type="time" id="hora-inicio" value="08:00" step="60" />
+                <button
+                  type="button"
+                  class="btn btn-sm btn-agora"
+                  data-target="hora-inicio"
+                  title="Usar hora atual"
+                >
+                  Agora
+                </button>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="hora-fim">Hora Final</label>
+              <div style="display: flex; gap: 0.4rem">
+                <input type="time" id="hora-fim" value="17:30" step="60" />
+                <button
+                  type="button"
+                  class="btn btn-sm btn-agora"
+                  data-target="hora-fim"
+                  title="Usar hora atual"
+                >
+                  Agora
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="input-group">
+              <label for="desconto-horas">Descontar Pausa (Horas)</label>
+              <input
+                type="number"
+                id="desconto-horas"
+                min="0"
+                max="23"
+                value="1"
+                placeholder="0"
+              />
+            </div>
+            <div class="input-group">
+              <label for="desconto-minutos">Descontar Pausa (Minutos)</label>
+              <input
+                type="number"
+                id="desconto-minutos"
+                min="0"
+                max="59"
+                value="0"
+                placeholder="0"
+              />
+            </div>
+          </div>
+
+          <div class="result-box" id="res-intervalo-box">
+            <div class="result-header">
+              <span class="result-title"
+                >Tempo Total Líquido
+                <span id="badge-virada" class="badge" style="display: none"
+                  >+1 dia (virada de noite)</span
+                ></span
+              >
+              <div class="result-actions">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-salvar"
+                  data-modo="intervalo"
+                >
+                  Salvar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-copiar"
+                  data-target="res-intervalo-main"
+                >
+                  Copiar
+                </button>
+              </div>
+            </div>
+            <div class="result-main" id="res-intervalo-main">08:30:00</div>
+            <div class="result-sub">
+              <span
+                >Decimal: <strong id="res-intervalo-dec">8,50 h</strong></span
+              >
+              <span
+                >Total em minutos:
+                <strong id="res-intervalo-min">510 min</strong></span
+              >
+              <span
+                >Bruto (sem pausa):
+                <strong id="res-intervalo-bruto">09:30</strong></span
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA 2: SOMAR E SUBTRAIR PERÍODOS -->
+        <section id="tab-somar" class="tab-content active">
+          <div class="actions-bar">
+            <button type="button" class="btn btn-sm" id="btn-resetar-soma">
+              Limpar tudo
+            </button>
+          </div>
+
+          <div id="lista-linhas"></div>
+
+          <button type="button" class="btn btn-ghost" id="btn-adicionar-linha">
+            + Adicionar linha de tempo
+          </button>
+
+          <div class="result-box">
+            <div class="result-header">
+              <span class="result-title">Resultado Acumulado</span>
+              <div class="result-actions">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-salvar"
+                  data-modo="somar"
+                >
+                  Salvar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-copiar"
+                  data-target="res-soma-main"
+                >
+                  Copiar
+                </button>
+              </div>
+            </div>
+            <div class="result-main" id="res-soma-main">00:00:00</div>
+            <div class="result-sub">
+              <span
+                >Horas decimais: <strong id="res-soma-dec">0,00 h</strong></span
+              >
+              <span
+                >Total em minutos:
+                <strong id="res-soma-min">0 min</strong></span
+              >
+              <span
+                >Em dias (24h):
+                <strong id="res-soma-dias">0,00 dias</strong></span
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA 3: CONVERSOR DE TEMPO -->
+        <section id="tab-converter" class="tab-content">
+          <div class="row">
+            <div class="input-group">
+              <label for="conv-valor">Valor</label>
+              <input
+                type="number"
+                id="conv-valor"
+                value="2.5"
+                step="any"
+                min="0"
+              />
+            </div>
+            <div class="input-group">
+              <label for="conv-unidade">Unidade de Entrada</label>
+              <select id="conv-unidade">
+                <option value="horas" selected>Horas (ex: 2,5 = 2h 30m)</option>
+                <option value="minutos">Minutos</option>
+                <option value="segundos">Segundos</option>
+                <option value="dias">Dias (24 horas)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <div class="result-header">
+              <span class="result-title">Formato Relógio (HH:MM:SS)</span>
+              <div class="result-actions">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-salvar"
+                  data-modo="converter"
+                >
+                  Salvar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-copiar"
+                  data-target="res-conv-relogio"
+                >
+                  Copiar
+                </button>
+              </div>
+            </div>
+            <div class="result-main" id="res-conv-relogio">02:30:00</div>
+            <div class="result-sub">
+              <span>Dias: <strong id="res-conv-dias">0,10</strong></span>
+              <span>Horas: <strong id="res-conv-horas">2,50</strong></span>
+              <span>Minutos: <strong id="res-conv-min">150</strong></span>
+              <span>Segundos: <strong id="res-conv-seg">9.000</strong></span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- HISTÓRICO DE CÁLCULOS -->
+      <section class="card history-card" aria-label="Histórico de cálculos">
+        <div class="history-header">
+          <h2>Histórico de Cálculos</h2>
+          <button type="button" class="btn btn-sm" id="btn-limpar-historico">
+            Limpar histórico
+          </button>
+        </div>
+        <div id="lista-historico" class="history-list"></div>
+      </section>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
