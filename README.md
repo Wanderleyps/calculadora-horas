@@ -2,6 +2,10 @@
 
 Aplicação web estática desenvolvida em HTML, CSS e JavaScript (ES Modules), sem dependências externas ou etapa de build, para cálculos de tempo no dia a dia.
 
+## Acesso
+
+* **GitHub Pages:** `https://Wanderleyps.github.io/calculadora-horas/`
+
 ## Funcionalidades
 
 - **Intervalo / Turno:** Calcula a diferença entre hora inicial e final com desconto de pausa (horas e minutos), detecção automática de virada de dia (`+1 dia`) e botão rápido (`Agora`) para preencher a hora atual.
