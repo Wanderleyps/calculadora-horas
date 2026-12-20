@@ -1,0 +1,19 @@
+{
+    "name": "Calculadora de Horas",
+    "short_name": "Horas",
+    "description": "Calcule intervalos de turno, some ou subtraia períodos e converta unidades de tempo.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#0b1120",
+    "theme_color": "#2563eb",
+    "lang": "pt-BR",
+    "icons": [
+        {
+            "src": "./favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

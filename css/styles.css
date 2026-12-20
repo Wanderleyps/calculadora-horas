@@ -484,3 +484,57 @@ select:focus {
     justify-content: space-between;
   }
 }
+
+/* Banner de instalação do PWA */
+.install-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.2s ease;
+}
+
+.install-banner[hidden] {
+  display: none;
+}
+
+.install-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.85rem;
+}
+
+.install-banner-text strong {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.install-banner-text span {
+  color: var(--text-muted);
+}
+
+.install-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .install-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .install-banner-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

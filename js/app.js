@@ -5,6 +5,7 @@ import { initIntervalo } from "./interval.js";
 import { initSoma } from "./sum-sub.js";
 
 const THEME_KEY = "calc_horas_theme_v1";
+const INSTALL_DISMISSED_KEY = "calc_horas_install_dismissed_v1";
 
 function aplicarTema(theme) {
   document.documentElement.setAttribute("data-theme", theme);
@@ -58,6 +59,50 @@ function inicializarCopia() {
     );
 }
 
+function inicializarPWA() {
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  const banner = document.getElementById("install-banner");
+  const btnInstalar = document.getElementById("btn-instalar-pwa");
+  const btnFechar = document.getElementById("btn-fechar-banner");
+
+  if (!banner || !btnInstalar || !btnFechar) return;
+
+  let deferredPrompt = null;
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    if (localStorage.getItem(INSTALL_DISMISSED_KEY) === "1") return;
+
+    deferredPrompt = event;
+    banner.hidden = false;
+  });
+
+  btnInstalar.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    banner.hidden = true;
+  });
+
+  btnFechar.addEventListener("click", () => {
+    banner.hidden = true;
+    localStorage.setItem(INSTALL_DISMISSED_KEY, "1");
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    banner.hidden = true;
+  });
+}
+
+inicializarPWA();
 inicializarTema();
 inicializarAbas();
 inicializarCopia();

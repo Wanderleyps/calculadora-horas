@@ -8,3 +8,4 @@ Aplicação web estática desenvolvida em HTML, CSS e JavaScript (ES Modules), s
 - **Somar / Subtrair:** Permite adicionar ou remover linhas de horas, minutos e segundos com operadores individuais (`+` ou `−`) e exibir o resultado acumulado em formato relógio, decimal, minutos e dias.
 - **Converter:** Converte valores entre horas, minutos, segundos e dias (24h) para o formato `HH:MM:SS` e suas respectivas equivalências.
 - **Histórico e Tema:** Salva cálculos selecionados e a preferência de tema claro/escuro no `localStorage` do navegador, além de permitir copiar resultados com um clique.
+* **PWA (Progressive Web App):** Pode ser instalada no desktop ou celular e funciona offline por meio do `manifest.json` e do Service Worker (`sw.js`) com cache dos arquivos estáticos.
