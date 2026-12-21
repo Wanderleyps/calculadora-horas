@@ -7,14 +7,33 @@ import { initSoma } from "./sum-sub.js";
 const THEME_KEY = "calc_horas_theme_v1";
 const INSTALL_DISMISSED_KEY = "calc_horas_install_dismissed_v1";
 
+function lerTemaSalvo() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+function salvarTema(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Ignora bloqueio de storage em contextos restritos
+  }
+}
+
 function aplicarTema(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  const isDark = theme === "dark";
-  document.getElementById("theme-icon").innerText = isDark ? "☀️" : "🌙";
-  document.getElementById("theme-label").innerText = isDark
-    ? "Modo claro"
-    : "Modo escuro";
-  localStorage.setItem(THEME_KEY, theme);
+  const temaValido = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", temaValido);
+
+  const iconEl = document.getElementById("theme-icon");
+  const labelEl = document.getElementById("theme-label");
+  const isDark = temaValido === "dark";
+
+  if (iconEl) iconEl.innerText = isDark ? "☀️" : "🌙";
+  if (labelEl) labelEl.innerText = isDark ? "Modo claro" : "Modo escuro";
+
+  salvarTema(temaValido);
 }
 
 function alternarTema() {
@@ -23,16 +42,19 @@ function alternarTema() {
 }
 
 function inicializarTema() {
-  const salvo = localStorage.getItem(THEME_KEY);
+  const salvo = lerTemaSalvo();
   if (salvo === "dark" || salvo === "light") {
     aplicarTema(salvo);
-  } else if (
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    aplicarTema("dark");
   } else {
-    aplicarTema("light");
+    const prefereEscuro =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    aplicarTema(prefereEscuro ? "dark" : "light");
+  }
+
+  const btnToggle = document.getElementById("theme-toggle");
+  if (btnToggle) {
+    btnToggle.addEventListener("click", alternarTema);
   }
 }
 
